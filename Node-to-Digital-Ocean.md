@@ -65,7 +65,7 @@
    + Restart to apply changes `sudo systemctl restart nginx`
    + Go back to root _fsadmin@BgAppDroplet:~$_ with `cd`
 
-## Clone Git Folder Into Digital Ocean
+## Add Git Project Into Digital Ocean
 1. Login as fsadmin `ssh fsadmin@000.00.00.00`
 1. Clone git to folder `git clone https://github.com/ZennaLiang/TheBoardgameApp-API.git`
    + OR with project name `git clone https://github.com/ZennaLiang/TheBoardgameApp-API.git BGProject`
@@ -84,7 +84,19 @@
    ```
    + Press `ESC` to exit edit mode
    + Type `:wq` then `Enter` to save and quit
-1. Install packages in folder TheBoardgameApp-API `npm install`
+1. Install npm packages in folder TheBoardgameApp-API `npm install`
+1. Install pm2 in folder TheBoardgameApp-API `sudo npm install pm2 -g`
+   + Pm2 will auto-restart app whenever the app crashes or changes are made - ensure the server runs all the time
+
+## Run/Start Server
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Go into TheBoardgameApp-API folder `cd TheBoardgameApp-API`
+1. Start server **Option 1**
+   + `pm2 start app.js`
+1. Start server **Option 2**
+   + `pm2 startup systemd` 
+   + Set startup script `sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u bgadmin --hp /home/bgadmin`
+1. Check if it's running in the chrome browser `000.00.00.00/posts` 
 
 
 
