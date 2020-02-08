@@ -1,0 +1,94 @@
+## Initial Login
+
+**Droplet Name:** BgAppDroplet   
+**IP Address:** 000.00.00.00   
+**Username:** root   
+**Password:** defaultDOpassword   
+
+- Login to root   `ssh root@000.00.00.00`  
+   // continue = yes   
+   // root@000.00.00.00's password: defaultDOpassword  
+   // change UNIX password = newDOpassword 
+
+**Droplet Name:** BgAppDroplet   
+**IP Address:** 000.00.00.00   
+**Username:** root   
+**Password:** newDOpassword   
+
+## Add a New User with Admin Privileges 
+- Add new user _fsadmin_   `adduser fsadmin`   
+   // enter password, full name   
+
+- Try log into fsadmin to see if it works with `sudo su fsadmin` should see fsadmin@BgAppDroplet     
+- Go back out `exit` back to root@BgAppDroplet:~#  
+
+- Login as admin user `usermod -aG sudo fsadmin`
+- Add fsadmin to sudo user list `sudo su fsadmin`
+- Close connection/logout with `exit` `exit` `exit` until you see _Connection to 000.000.00.00 closed._
+
+
+## Remove Root User
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Open file `sudo vim /etc/ssh/sshd_config`
+1. Press `i` to edit file
+1. Under _# Authentication:_ change PermitRootLogin no
+1. Press `ESC` to exit edit mode
+1. Type `:wq` then `Enter` to save and quit
+1. Go back to root _fsadmin@BgAppDroplet:~$_ with `cd`
+1. Restart service to apply changes `sudo service ssh restart` 
+1. Close connection/logout with `exit` until you see _Connection to 000.000.00.00 closed._
+1. Test if you can still login to root `ssh root@000.00.00.00` should see Permission denied
+
+## Install Node and NPM in Digital Ocean
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Install nodesource `curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh`
+1. Install node `sudo apt-get install -y nodejs`
+1. Install nginx `sudo apt-get install nginx` 
+   + Go to root `cd` to _fsadmin@BgAppDroplet:~$_
+   + Go to folder `cd /etc/nginx/sites-available`
+   + Open default file `sudo vim default`
+   + Press `i` to edit file
+   + Replace code block location with 
+   ```javascript
+   location / {
+        proxy_pass http://localhost:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+   ```
+   + Press `ESC` to exit edit mode
+   + Type `:wq` then `Enter` to save and quit
+   + Test if the file works `sudo nginx -t`
+   + Restart to apply changes `sudo systemctl restart nginx`
+   + Go back to root _fsadmin@BgAppDroplet:~$_ with `cd`
+
+## Clone Git Folder Into Digital Ocean
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Clone git to folder `git clone https://github.com/ZennaLiang/TheBoardgameApp-API.git`
+   + OR with project name `git clone https://github.com/ZennaLiang/TheBoardgameApp-API.git BGProject`
+   + Otherwise, the folder will be TheBoardgameApp-API
+1. Check if the TheBoardgameApp-API is in root folder `ls`
+1. Go into TheBoardgameApp-API folder `cd TheBoardgameApp-API`
+1. Add missing .env file `sudo touch .env`
+1. Edit .env file `sudo vim .env`
+   + Copy and paste from project .env to this file adding _NODE_ENV=production_
+   ```javascript
+   MONGO_URI=mongodb+srv://BgAdmin:yourPassword@boardgameappapi-okyjw.mongodb.net/boardgameappapi?retryWrites=truenodeAPI?retryWrites=true
+   PORT=8080
+   JWT_SECRET=4YOURSECRETKEY
+   CLIENT_URL=http://localhost:3000
+   NODE_ENV=production
+   ```
+   + Press `ESC` to exit edit mode
+   + Type `:wq` then `Enter` to save and quit
+
+
+
+
+
+
+
+
