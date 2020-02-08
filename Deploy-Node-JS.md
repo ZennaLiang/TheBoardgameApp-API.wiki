@@ -34,7 +34,7 @@
 1. Under _# Authentication:_ change PermitRootLogin no
 1. Press `ESC` to exit edit mode
 1. Type `:wq` then `Enter` to save and quit
-1. Go back to root _fsadmin@BgAppDroplet:~$_ with `exit`
+1. Go back to root _fsadmin@BgAppDroplet:~$_ with `cd`
 1. Restart service to apply changes `sudo service ssh restart` 
 1. Close connection/logout with `exit` until you see _Connection to 000.000.00.00 closed._
 1. Test if you can still login to root `ssh root@000.00.00.00` should see Permission denied
@@ -62,3 +62,33 @@
    + Press `ESC` to exit edit mode
    + Type `:wq` then `Enter` to save and quit
    + Test if the file works `sudo nginx -t`
+   + Restart to apply changes `sudo systemctl restart nginx`
+   + Go back to root _fsadmin@BgAppDroplet:~$_ with `cd`
+
+## Clone Git Folder Into Digital Ocean
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Clone git to folder `git clone https://github.com/ZennaLiang/TheBoardgameApp-API.git`
+   + OR with project name `git clone https://github.com/ZennaLiang/TheBoardgameApp-API.git BGProject`
+   + Otherwise, the folder will be TheBoardgameApp-API
+1. Check if the TheBoardgameApp-API is in root folder `ls`
+1. Go into TheBoardgameApp-API folder `cd TheBoardgameApp-API`
+1. Add missing .env file `sudo touch .env`
+1. Edit .env file `sudo vim .env`
+   + Copy and paste from project .env to this file adding _NODE_ENV=production_
+   ```javascript
+   MONGO_URI=mongodb+srv://BgAdmin:yourPassword@boardgameappapi-okyjw.mongodb.net/boardgameappapi?retryWrites=truenodeAPI?retryWrites=true
+   PORT=8080
+   JWT_SECRET=DJHA2F33H3FG93847PMQKGH9GW723HHDTQ
+   CLIENT_URL=http://localhost:3000
+   NODE_ENV=production
+   ```
+   + Press `ESC` to exit edit mode
+   + Type `:wq` then `Enter` to save and quit
+
+
+
+
+
+
+
+
