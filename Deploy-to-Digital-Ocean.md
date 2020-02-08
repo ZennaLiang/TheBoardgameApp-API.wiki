@@ -80,7 +80,7 @@
    JWT_SECRET=4YOURSECRETKEY
    CLIENT_URL=http://localhost:3000
    NODE_ENV=production
-   ```
+   ```   
    1. Press `ESC` to exit edit mode
    1. Type `:wq` then `Enter` to save and quit
 1. Install npm packages in folder TheBoardgameApp-API `npm install`
