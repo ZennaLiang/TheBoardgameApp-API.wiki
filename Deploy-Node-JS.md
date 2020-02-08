@@ -78,7 +78,7 @@
    ```javascript
    MONGO_URI=mongodb+srv://BgAdmin:yourPassword@boardgameappapi-okyjw.mongodb.net/boardgameappapi?retryWrites=truenodeAPI?retryWrites=true
    PORT=8080
-   JWT_SECRET=DJHA2F33H3FG93847PMQKGH9GW723HHDTQ
+   JWT_SECRET=YOURSECRETKEY
    CLIENT_URL=http://localhost:3000
    NODE_ENV=production
    ```
