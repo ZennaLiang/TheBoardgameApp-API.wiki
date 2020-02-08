@@ -65,7 +65,7 @@
    + Restart to apply changes `sudo systemctl restart nginx`
    + Go back to root _fsadmin@BgAppDroplet:~$_ with `cd`
 
-## Add Git Project Into Digital Ocean
+## Add Git Project to Digital Ocean
 1. Login as fsadmin `ssh fsadmin@000.00.00.00`
 1. Clone git to folder `git clone https://github.com/ZennaLiang/TheBoardgameApp-API.git`
    + OR with project name `git clone https://github.com/ZennaLiang/TheBoardgameApp-API.git BGProject`
@@ -97,6 +97,33 @@
    + `pm2 startup systemd` 
    + Set startup script `sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u bgadmin --hp /home/bgadmin`
 1. Check if it's running in the chrome browser `000.00.00.00/posts` 
+
+## ADD MongoDB to Digital Ocean
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Go into TheBoardgameApp-API folder `cd TheBoardgameApp-API`
+1. Update packages `sudo apt update`
+1. Install mongoDB `sudo apt install -y mongodb`
+1. **Start Server** `sudo systemctl start mongodb`
+   + To **Restart** server `sudo systemctl restart mongodb`
+1. Check if it's running `sudo systemctl status mongodb`
+   + Should see Active: active (running) since......
+1. Enable auto-start mongo w server `sudo systemctl enable mongodb` 
+   + By default it is enabled
+   + To **Disable** auto-start `sudo systemctl disable mongodb`
+1. Switch MongoDB storage from MLab to Digital Ocean
+   1. Go to mongo `mongo`
+   1. Check what database you have in DO `show dbs`
+   1. Switch to use your own db `use BoardgameAppAPI` // check name of db in mlab
+   1. Exit mongo `CTRL + c`
+1. Update .env to use DO's database
+   1. Open .env file `sudo vim .env`
+   1. Change `MONGO_URI` to `MONGO_URI=mongodb://127.0.0.1:27017/BoardgameAppAPI`
+   1. Press `ESC` to exit edit mode
+   1. Type `:wq` then `Enter` to save and quit
+1. Restart pm2 to apply changes `pm2 restart app.js`
+1. Start npm `pm2 start npm -- start`
+1. Check if it's running in the chrome browser `000.00.00.00/posts` 
+   + Should be empty since we're using a new database
 
 
 
