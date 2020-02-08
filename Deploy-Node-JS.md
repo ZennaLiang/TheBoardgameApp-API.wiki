@@ -35,4 +35,24 @@
 1. Press `ESC` to exit edit mode
 1. Type `:wq` then `Enter` to save and quit
 1. Go back to root _fsadmin@BgAppDroplet:~$_ with `exit`
-1. Restart service to apply changes `sudo service ssh restart`   
+1. Restart service to apply changes `sudo service ssh restart` 
+1. Close connection/logout with `exit` until you see _Connection to 000.000.00.00 closed._
+1. Test if you can still login to root `ssh root@000.00.00.00` should see Permission denied
+
+## Install Node and NPM in Digital Ocean
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Install nodesource `curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh`
+1. Install node `sudo apt-get install -y nodejs`
+1. Install nginx `sudo apt-get install nginx` 
+   + Go to root `cd` to _fsadmin@BgAppDroplet:~$_
+   + Go to folder `cd /etc/nginx/sites-available`
+   + Open default file `sudo vim default`
+   + Press `i` to edit file
+   + Replace code block location with `location / {
+        proxy_pass http://localhost:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }`
