@@ -91,11 +91,9 @@
 ## Run/Start Server
 1. Login as fsadmin `ssh fsadmin@000.00.00.00`
 1. Go into TheBoardgameApp-API folder `cd TheBoardgameApp-API`
-1. Start server **Option 1**
-   + `pm2 start app.js`
-1. Start server **Option 2**
-   + `pm2 startup systemd` 
-   + Set startup script `sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u bgadmin --hp /home/bgadmin`
+1. Start server **Option 1** `pm2 start app.js`
+1. Start server **Option 2** `pm2 startup systemd` 
+   1. Set startup script `sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u bgadmin --hp /home/bgadmin`
 1. Check if it's running in the chrome browser `000.00.00.00/posts` 
 
 ## ADD MongoDB to Digital Ocean
