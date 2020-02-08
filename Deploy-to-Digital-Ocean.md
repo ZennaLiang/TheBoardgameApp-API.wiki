@@ -48,7 +48,7 @@
    1. Go to folder `cd /etc/nginx/sites-available`
    1. Open default file `sudo vim default`
    1. Press `i` to edit file
-   1. Replace code block location with 
+   1. Replace code block location with
    ```javascript
    location / {
         proxy_pass http://localhost:8080;
@@ -57,8 +57,7 @@
         proxy_set_header Connection 'upgrade';
         proxy_set_header Host $host;
         proxy_cache_bypass $http_upgrade;
-    }
-   ```
+    }```
    1. Press `ESC` to exit edit mode
    1. Type `:wq` then `Enter` to save and quit
    1. Test if the file works `sudo nginx -t`
