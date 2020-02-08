@@ -44,11 +44,11 @@
 1. Install nodesource `curl -sL https://deb.nodesource.com/setup_10.x -o nodesource_setup.sh`
 1. Install node `sudo apt-get install -y nodejs`
 1. Install nginx `sudo apt-get install nginx` 
-   + Go to root `cd` to _fsadmin@BgAppDroplet:~$_
-   + Go to folder `cd /etc/nginx/sites-available`
-   + Open default file `sudo vim default`
-   + Press `i` to edit file
-   + Replace code block location with 
+   1. Go to root `cd` to _fsadmin@BgAppDroplet:~$_
+   1. Go to folder `cd /etc/nginx/sites-available`
+   1. Open default file `sudo vim default`
+   1. Press `i` to edit file
+   1. Replace code block location with 
    ```javascript
    location / {
         proxy_pass http://localhost:8080;
@@ -59,11 +59,11 @@
         proxy_cache_bypass $http_upgrade;
     }
    ```
-   + Press `ESC` to exit edit mode
-   + Type `:wq` then `Enter` to save and quit
-   + Test if the file works `sudo nginx -t`
-   + Restart to apply changes `sudo systemctl restart nginx`
-   + Go back to root _fsadmin@BgAppDroplet:~$_ with `cd`
+   1. Press `ESC` to exit edit mode
+   1. Type `:wq` then `Enter` to save and quit
+   1. Test if the file works `sudo nginx -t`
+   1. Restart to apply changes `sudo systemctl restart nginx`
+   1. Go back to root _fsadmin@BgAppDroplet:~$_ with `cd`
 
 ## Add Git Project to Digital Ocean
 1. Login as fsadmin `ssh fsadmin@000.00.00.00`
@@ -74,7 +74,7 @@
 1. Go into TheBoardgameApp-API folder `cd TheBoardgameApp-API`
 1. Add missing .env file `sudo touch .env`
 1. Edit .env file `sudo vim .env`
-   + Copy and paste from project .env to this file adding _NODE_ENV=production_
+   1. Copy and paste from project .env to this file adding _NODE_ENV=production_
    ```javascript
    MONGO_URI=mongodb+srv://BgAdmin:yourPassword@boardgameappapi-okyjw.mongodb.net/boardgameappapi?retryWrites=truenodeAPI?retryWrites=true
    PORT=8080
@@ -82,8 +82,8 @@
    CLIENT_URL=http://localhost:3000
    NODE_ENV=production
    ```
-   + Press `ESC` to exit edit mode
-   + Type `:wq` then `Enter` to save and quit
+   1. Press `ESC` to exit edit mode
+   1. Type `:wq` then `Enter` to save and quit
 1. Install npm packages in folder TheBoardgameApp-API `npm install`
 1. Install pm2 in folder TheBoardgameApp-API `sudo npm install pm2 -g`
    + Pm2 will auto-restart app whenever the app crashes or changes are made - ensure the server runs all the time
