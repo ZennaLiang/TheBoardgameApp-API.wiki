@@ -75,13 +75,13 @@
 1. Add missing .env file `sudo touch .env`
 1. Edit .env file `sudo vim .env`
    1. Copy and paste from project .env to this file adding _NODE_ENV=production_
-   ```javascript
-   MONGO_URI=mongodb+srv://BgAdmin:yourPassword@boardgameappapi-okyjw.mongodb.net/boardgameappapi?retryWrites=truenodeAPI?retryWrites=true
-   PORT=8080
-   JWT_SECRET=4YOURSECRETKEY
-   CLIENT_URL=http://localhost:3000
-   NODE_ENV=production
-   ```   
+      ```javascript
+      MONGO_URI=mongodb+srv://BgAdmin:yourPassword@boardgameappapi-okyjw.mongodb.net/boardgameappapi?retryWrites=truenodeAPI?retryWrites=true
+      PORT=8080
+      JWT_SECRET=4YOURSECRETKEY
+      CLIENT_URL=http://localhost:3000
+      NODE_ENV=production
+      ```   
    1. Press `ESC` to exit edit mode
    1. Type `:wq` then `Enter` to save and quit
 1. Install npm packages in folder TheBoardgameApp-API `npm install`
