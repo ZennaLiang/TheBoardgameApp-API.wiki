@@ -84,6 +84,8 @@
    ```
    + Press `ESC` to exit edit mode
    + Type `:wq` then `Enter` to save and quit
+1. Install packages in folder TheBoardgameApp-API `npm install`
+
 
 
 
