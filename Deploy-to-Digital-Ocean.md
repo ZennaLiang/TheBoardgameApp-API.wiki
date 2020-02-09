@@ -50,7 +50,7 @@
    1. Press `i` to edit file
    1. Replace code block location with
       ```javascript
-      location / {
+      location /api { // this /api route can be changed
         proxy_pass http://localhost:8080;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
@@ -123,8 +123,11 @@
 1. Check if it's running in the chrome browser `000.00.00.00/posts` 
    + Should be empty since we're using a new database
 
-
-
+## Update App From Github to Digital Ocean
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Go into TheBoardgameApp-API folder `cd TheBoardgameApp-API`
+1. Pull the updated file from github `git pull`
+1. Restart pm2 to apply changes `pm2 restart app.js`
 
 
 
