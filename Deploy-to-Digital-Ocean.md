@@ -130,7 +130,14 @@
 1. Restart pm2 to apply changes `pm2 restart app.js`
 
 
-
+## Update Database on Digital Ocean
+1. Login as fsadmin `ssh fsadmin@000.00.00.00`
+1. Go to Mongo `mongo`
+1. Show databases on mongo `show dbs`
+1. Choose which database to use `use dbName`
+1. Show collections in db `show collections`
+1. Display formatted data in the collection `db.collectionName.find().pretty()`
+1. Update a field on a record `db.collectionName.update({_id: ObjectId("1234")}, {$set: {fieldName: "updatedField"}})`
 
 
 
