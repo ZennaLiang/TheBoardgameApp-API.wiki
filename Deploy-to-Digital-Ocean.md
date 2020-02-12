@@ -80,7 +80,8 @@
       PORT=8080
       JWT_SECRET=4YOURSECRETKEY
       CLIENT_URL=http://localhost:3000
-      NODE_ENV=production
+      NODE_ENV=production   
+      REACT_APP_GOOGLE_CLIENT_ID=yourCLientId.apps.googleusercontent.com
       ```   
    1. Press `ESC` to exit edit mode
    1. Type `:wq` then `Enter` to save and quit
