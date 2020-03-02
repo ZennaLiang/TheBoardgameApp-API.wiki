@@ -128,6 +128,7 @@
 1. Login as fsadmin `ssh fsadmin@000.00.00.00`
 1. Go into TheBoardgameApp-API folder `cd TheBoardgameApp-API`
 1. Pull the updated file from github `git pull`
+1. Download npm packages `npm i`
 1. Restart pm2 to apply changes `pm2 restart app.js`
 
 
