@@ -58,6 +58,14 @@
         proxy_set_header Host $host;
         proxy_cache_bypass $http_upgrade;
        }
+## Used for socket.io Chats
+location /socket.io/ {
+            proxy_http_version 1.1;
+            proxy_set_header Upgrade $http_upgrade;
+            proxy_set_header Connection "Upgrade";
+            proxy_set_header Host $host;
+            proxy_pass http://localhost:8080/socket.io/;
+        }
       ```
    1. Press `ESC` to exit edit mode
    1. Type `:wq` then `Enter` to save and quit
