@@ -49,7 +49,7 @@
    1. Open default file `sudo vim default`
    1. Press `i` to edit file
    1. Replace code block location with
-      ```javascript
+```javascript
       location /api { // this /api route can be changed
         proxy_pass http://localhost:8080;
         proxy_http_version 1.1;
@@ -58,8 +58,9 @@
         proxy_set_header Host $host;
         proxy_cache_bypass $http_upgrade;
        }
+```
 ## Used for socket.io Chats
-```javascript
+```
 location /socket.io/ {
             proxy_http_version 1.1;
             proxy_set_header Upgrade $http_upgrade;
@@ -67,7 +68,7 @@ location /socket.io/ {
             proxy_set_header Host $host;`
             proxy_pass http://localhost:8080/socket.io/;
         }
-      ```
+```
    1. Press `ESC` to exit edit mode
    1. Type `:wq` then `Enter` to save and quit
    1. Test if the file works `sudo nginx -t`
