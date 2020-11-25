@@ -162,7 +162,8 @@
 1. Make sure it is working `sudo nginx -t`
 1. Run `sudo systemctl reload nginx`
 1. Change Firewall Permissions
- ```sudo ufw allow 'Nginx Full'
+ ```
+ sudo ufw allow 'Nginx Full'
  sudo ufw delete allow 'Nginx HTTP'
 //This command is required to allow ssh connection if ufw is enabled.
  sudo ufw allow 22/tcp
