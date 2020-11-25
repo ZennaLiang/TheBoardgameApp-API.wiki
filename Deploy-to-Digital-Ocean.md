@@ -151,5 +151,29 @@
 1. Display formatted data in the collection `db.collectionName.find().pretty()`
 1. Update a field on a record `db.collectionName.update({_id: ObjectId("1234")}, {$set: {fieldName: "updatedField"}})`
 
+## Secure the Website
+1. Install & Configure
+```
+ sudo add-apt-repository ppa:certbot/certbot
+ sudo apt install python3-certbot-nginx
+ sudo nano /etc/nginx/sites-available/default
+```
+1. Change domains to your own `server_name example.com www.example.com;`
+1. Make sure it is working `sudo nginx -t`
+1. Run `sudo systemctl reload nginx`
+1. Change Firewall Permissions
+ `sudo ufw allow 'Nginx Full'`
+ `sudo ufw delete allow 'Nginx HTTP'`
+ `sudo ufw allow 22/cp`
+1. Create SSL Certificate(valid 3 months)
+ `sudo certbot --nginx -d example.com -d www.example.com`
+1. Verify certificate by renewal
+ `sudo certbot renew --dry-run`  
+
+
+
+
+
+
 
 
