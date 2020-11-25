@@ -164,7 +164,7 @@
 1. Change Firewall Permissions
  `sudo ufw allow 'Nginx Full'`
  `sudo ufw delete allow 'Nginx HTTP'`
---This command is required to allow ssh connection if ufw is enabled.
+/newline##This command is required to allow ssh connection if ufw is enabled.
  `sudo ufw allow 22/tcp`
 1. Create SSL Certificate(valid 3 months)
  `sudo certbot --nginx -d example.com -d www.example.com`
